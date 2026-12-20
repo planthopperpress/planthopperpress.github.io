@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planthopper Press is a literary imprint. Explore our titles and sign up for news about Supervillain 2.">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Planthopper Press</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/planthopper-logo.svg">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script defer src="./assets/form-config.js"></script>
+  <script defer src="./assets/forms.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/planthopper-logo.svg" width="44" height="44" alt="">
+        <span>Planthopper Press</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./about/index.html">About</a>
+        <a href="./titles/index.html">Titles</a>
+        <a href="./submissions/index.html">Submissions</a>
+        <a href="./contact/index.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A literary imprint</p>
+        <h1 id="home-title">Planthopper<br> <em>Press</em></h1>
+      </div>
+      <figure class="brand-art">
+        <img src="./assets/planthopper-logo.svg" width="3000" height="3000" alt="">
+      </figure>
+    </section>
+
+    <section class="signup" id="release-alert" aria-labelledby="signup-title">
+      <div>
+        <img class="signup-emblem" src="./assets/supervillain-emblem.png" alt="" width="240" height="220">
+        <h2 id="signup-title">Interested in <em>Supervillain 2</em>?</h2>
+        <p>We can let you know when it’s near release.</p>
+      </div>
+      <form method="post" data-form="release">
+        <label for="release-email">Email address</label>
+        <div class="signup-fields">
+          <input type="email" name="email" id="release-email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+          <button class="button button-primary" type="submit" disabled>Notify me</button>
+        </div>
+        <p class="form-status" role="status"></p>
+        <noscript>Enable JavaScript to sign up.</noscript>
+      </form>
+    </section>
+
+    <section class="home-catalog" aria-labelledby="catalog-title">
+      <h2 class="section-heading" id="catalog-title">Our titles</h2>
+    <ul class="catalog">
+      <li>
+        <a class="book-link" href="./titles/supervillain/index.html">
+          <div class="cover-panel"><img src="./assets/supervillain-cover.jpg" alt="Supervillain by Nathan Wisman" width="964" height="1500"></div>
+          <div class="book-caption"><h3>Supervillain</h3><span>View title</span></div>
+        </a>
+      </li>
+      <li>
+        <a class="book-link" href="./titles/sweet-little-fiend/index.html">
+          <div class="title-art fiend" aria-hidden="true"><span class="title-motif"></span></div>
+          <div class="book-caption"><h3>Sweet Little Fiend</h3><span>View title</span></div>
+        </a>
+      </li>
+    </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <a class="footer-name" href="./index.html">Planthopper Press</a>
+      <a href="./contact/index.html">Contact Us</a>
+    </div>
+  </footer>
+</body>
+</html>
