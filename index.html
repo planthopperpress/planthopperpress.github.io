@@ -10,6 +10,49 @@
   <link rel="stylesheet" href="./assets/styles.css">
   <script defer src="./assets/form-config.js"></script>
   <script defer src="./assets/forms.js"></script>
+  <style>
+    .frame { max-width: 68rem; }
+    .hero { min-height: 0; padding-block: clamp(2rem,4vw,4rem); grid-template-columns: 1.3fr 1fr; }
+    .hero .brand-art { width: min(100%,20rem); }
+    .eyebrow { font-size: .72rem; letter-spacing: .19em; color: #70446c; }
+    .hero h1 { font-size: min(8.8vw,6.7rem); line-height: .95; letter-spacing: -.055em; margin-top: 1rem; }
+    .hero em { color: #70446c; }
+    .tagline { font: clamp(1.15rem,2vw,1.5rem)/1.4 var(--serif); margin-top: 1.25rem; }
+    .home-catalog { padding-block: 0 clamp(3rem,6vw,5rem); }
+    .section-heading { display:flex; align-items:center; gap:1.5rem; font-size:2.35rem; margin-bottom:2rem; }
+    .section-heading::after { content:""; height:1px; background:var(--rule); flex:1; }
+    .catalog { gap: clamp(2rem,5vw,4rem); }
+    .book-link { display:grid; grid-template-columns: 38% 1fr; align-items:center; gap:clamp(1rem,2vw,1.8rem); }
+    .catalog :is(.cover-panel,.title-art) { width:100%; box-shadow: 2px 6px 12px #36203424; }
+    .book-caption { display:block; padding:0; border:0; font-size:.95rem; }
+    .book-caption h3 { font-size:clamp(1.7rem,2.6vw,2.1rem); text-wrap:balance; }
+    .author { color:var(--muted); margin:.3rem 0 1rem; font:italic 1.08rem/1.4 var(--serif); }
+    .book-caption strong { display:block; margin-top:.65rem; font-size:.86rem; color:#803928; }
+    .book-caption span { display:inline-block; margin-top:1.25rem; border-bottom:1px solid; }
+    .signup { border:0; margin-bottom:4rem; padding:clamp(1.4rem,3vw,2.4rem); }
+    .signup-emblem { float:left; margin:.25rem 1.3rem 1rem 0; }
+    .signup h2 { font-size:2.1rem; }
+    @media(max-width:900px) {
+      .catalog { grid-template-columns:1fr; }
+      .book-link { grid-template-columns:min(36%,10rem) 1fr; }
+    }
+    @media(max-width:570px) {
+      .hero { display:block; position:relative; padding-block:2.6rem; }
+      .hero h1 { font-size:13vw; }
+      .hero .brand-art { position:absolute; width:25%; right:0; top:2.5rem; }
+      .tagline { max-width:26ch; }
+      nav { column-gap:.8rem; }
+      nav a { font-size:.8rem; }
+      .book-link { align-items:start; }
+      .book-caption { font-size:.88rem; }
+      .book-caption h3 { font-size:1.5rem; }
+      .author { font-size:.95rem; margin-bottom:.6rem; }
+      .book-caption span { margin-top:.8rem; }
+      .signup-fields { flex-direction:column; }
+      .signup-emblem { width:2.5rem; margin-right:.8rem; }
+      .signup h2 { font-size:1.55rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,19 +74,37 @@
   <main id="main" class="frame">
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="eyebrow">A literary imprint</p>
+        <p class="eyebrow">Seattle · Washington</p>
         <h1 id="home-title">Planthopper<br> <em>Press</em></h1>
+        <p class="tagline">A boutique imprint for bold, unusual stories.</p>
       </div>
       <figure class="brand-art">
         <img src="./assets/planthopper-logo.svg" width="3000" height="3000" alt="">
       </figure>
     </section>
 
+    <section class="home-catalog" aria-labelledby="catalog-title">
+      <h2 class="section-heading" id="catalog-title">Our titles</h2>
+    <ul class="catalog">
+      <li>
+        <a class="book-link" href="./titles/supervillain/index.html">
+          <div class="cover-panel"><img src="./assets/supervillain-cover.jpg" alt="Supervillain by Nathan Wisman" width="964" height="1500"></div>
+          <div class="book-caption"><h3>Supervillain</h3><p class="author">by Nathan Wisman</p><p>Twelve-year-old Tilly Finch will do anything to save her town. Even if it makes her the villain.</p><span>View title →</span></div>
+        </a>
+      </li>
+      <li>
+        <a class="book-link" href="./titles/sweet-little-fiend/index.html">
+          <div class="title-art fiend" aria-hidden="true"><span class="title-motif"></span></div>
+          <div class="book-caption"><h3>Sweet Little Fiend</h3><p class="author">by Nathan Wisman</p><p>A dark, speculative fiction novel for adult readers.</p><strong>Coming mid-2027</strong><span>View title →</span></div>
+        </a>
+      </li>
+    </ul>
+    </section>
     <section class="signup" id="release-alert" aria-labelledby="signup-title">
       <div>
         <img class="signup-emblem" src="./assets/supervillain-emblem.png" alt="" width="240" height="220">
-        <h2 id="signup-title">Interested in <em>Supervillain 2</em>?</h2>
-        <p>We can let you know when it’s near release.</p>
+        <h2 id="signup-title"><em>Supervillain 2</em></h2>
+        <p>Get an email when the sequel is close to release.</p>
       </div>
       <form method="post" data-form="release">
         <label for="release-email">Email address</label>
@@ -56,23 +117,6 @@
       </form>
     </section>
 
-    <section class="home-catalog" aria-labelledby="catalog-title">
-      <h2 class="section-heading" id="catalog-title">Our titles</h2>
-    <ul class="catalog">
-      <li>
-        <a class="book-link" href="./titles/supervillain/index.html">
-          <div class="cover-panel"><img src="./assets/supervillain-cover.jpg" alt="Supervillain by Nathan Wisman" width="964" height="1500"></div>
-          <div class="book-caption"><h3>Supervillain</h3><span>View title</span></div>
-        </a>
-      </li>
-      <li>
-        <a class="book-link" href="./titles/sweet-little-fiend/index.html">
-          <div class="title-art fiend" aria-hidden="true"><span class="title-motif"></span></div>
-          <div class="book-caption"><h3>Sweet Little Fiend</h3><span>View title</span></div>
-        </a>
-      </li>
-    </ul>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="frame footer-inner">
