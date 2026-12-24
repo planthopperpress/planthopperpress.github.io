@@ -97,12 +97,13 @@ def shelf(items,home=False):
     cards=[]
     for b in items:
         state='soon' if b['status'].startswith('Coming') else 'past' if b['status'].startswith('Out') else 'now'
+        label = 'Out of print' if home and state == 'past' else b['status']
         tag='h3' if home else 'h2'
         blurb='<p>'+esc(b['description'])+'</p>' if home else ''
         cards.append(f'''<li><a class="book-link" href="./titles/{b['slug']}/index.html">
 {cover(b)}
 <div class="book-caption">
-<small class="state {state}">{esc(b['status'])}</small>
+<small class="state {state}">{esc(label)}</small>
 <{tag}>{esc(b['title'])}</{tag}>
 <p class="author">by {esc(b['author'])}</p>
 <p class="genre">{esc(b['genre'])}</p>{blurb}

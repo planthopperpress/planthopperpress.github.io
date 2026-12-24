@@ -173,14 +173,21 @@ textarea { display: block; resize: vertical; }
 }
 .cover-panel img { width: 100%; height: auto; }
 .signup-emblem { width: 3.8rem; height: auto; margin-bottom: .7rem; }
-.fiend { color: #592b28; background: #f1ae98; }
+.fiend { color: #bb8198; background: #1e101f; }
 .fiend .title-motif {
-  width: 63%;
+  width: 48%;
   aspect-ratio: 1;
-  transform: rotate(-14deg);
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, #fbdfbb 0 16%, #8c382e 16.5% 29%, #fbdfbb 29.5% 42%, #8c382e 42.5% 56%, #fbdfbb 56.5% 68%, #8c382e 68.5% 82%, #fbdfbb 82.5% 93%, transparent 93.5%);
-  clip-path: polygon(50% 0, 60% 11%, 75% 4%, 79% 20%, 96% 19%, 91% 37%, 100% 50%, 90% 60%, 96% 75%, 79% 79%, 76% 96%, 59% 90%, 50% 100%, 38% 89%, 23% 95%, 19% 79%, 4% 77%, 9% 60%, 0 50%, 9% 38%, 4% 23%, 21% 20%, 24% 4%, 40% 11%);
+  background: #cc4148;
+  display: grid;
+  place-items: center;
+}
+.fiend .title-motif::after {
+  content: "";
+  width: 13%;
+  height: 84%;
+  background: #1e101f;
+  border-radius: 50%;
 }
 
 .standard-page { padding-block: clamp(2.6rem, 7vw, 6rem); }
