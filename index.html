@@ -1,78 +1,35 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Planthopper Press is a literary imprint. Explore our titles and sign up for news about Supervillain 2.">
-  <meta name="theme-color" content="#f6f1e7">
-  <title>Planthopper Press</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/planthopper-logo.svg">
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script defer src="./assets/form-config.js"></script>
-  <script defer src="./assets/forms.js"></script>
-  <style>
-    .frame { max-width: 68rem; }
-    .hero { min-height: 0; padding-block: clamp(2rem,4vw,4rem); grid-template-columns: 1.3fr 1fr; }
-    .hero .brand-art { width: min(100%,20rem); }
-    .eyebrow { font-size: .72rem; letter-spacing: .19em; color: #70446c; }
-    .hero h1 { font-size: min(8.8vw,6.7rem); line-height: .95; letter-spacing: -.055em; margin-top: 1rem; }
-    .hero em { color: #70446c; }
-    .tagline { font: clamp(1.15rem,2vw,1.5rem)/1.4 var(--serif); margin-top: 1.25rem; }
-    .home-catalog { padding-block: 0 clamp(3rem,6vw,5rem); }
-    .section-heading { display:flex; align-items:center; gap:1.5rem; font-size:2.35rem; margin-bottom:2rem; }
-    .section-heading::after { content:""; height:1px; background:var(--rule); flex:1; }
-    .catalog { gap: clamp(2rem,5vw,4rem); }
-    .book-link { display:grid; grid-template-columns: 38% 1fr; align-items:center; gap:clamp(1rem,2vw,1.8rem); }
-    .catalog :is(.cover-panel,.title-art) { width:100%; box-shadow: 2px 6px 12px #36203424; }
-    .book-caption { display:block; padding:0; border:0; font-size:.95rem; }
-    .book-caption h3 { font-size:clamp(1.7rem,2.6vw,2.1rem); text-wrap:balance; }
-    .author { color:var(--muted); margin:.3rem 0 1rem; font:italic 1.08rem/1.4 var(--serif); }
-    .book-caption strong { display:block; margin-top:.65rem; font-size:.86rem; color:#803928; }
-    .book-caption span { display:inline-block; margin-top:1.25rem; border-bottom:1px solid; }
-    .signup { border:0; margin-bottom:4rem; padding:clamp(1.4rem,3vw,2.4rem); }
-    .signup-emblem { float:left; margin:.25rem 1.3rem 1rem 0; }
-    .signup h2 { font-size:2.1rem; }
-    @media(max-width:900px) {
-      .catalog { grid-template-columns:1fr; }
-      .book-link { grid-template-columns:min(36%,10rem) 1fr; }
-    }
-    @media(max-width:570px) {
-      .hero { display:block; position:relative; padding-block:2.6rem; }
-      .hero h1 { font-size:13vw; }
-      .hero .brand-art { position:absolute; width:25%; right:0; top:2.5rem; }
-      .tagline { max-width:26ch; }
-      nav { column-gap:.8rem; }
-      nav a { font-size:.8rem; }
-      .book-link { align-items:start; }
-      .book-caption { font-size:.88rem; }
-      .book-caption h3 { font-size:1.5rem; }
-      .author { font-size:.95rem; margin-bottom:.6rem; }
-      .book-caption span { margin-top:.8rem; }
-      .signup-fields { flex-direction:column; }
-      .signup-emblem { width:2.5rem; margin-right:.8rem; }
-      .signup h2 { font-size:1.55rem; }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="frame header-inner">
-      <a class="brand-link" href="./index.html">
-        <img src="./assets/planthopper-logo.svg" width="44" height="44" alt="">
-        <span>Planthopper Press</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html" aria-current="page">Home</a>
-        <a href="./about/index.html">About</a>
-        <a href="./titles/index.html">Titles</a>
-        <a href="./submissions/index.html">Submissions</a>
-        <a href="./contact/index.html">Contact Us</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="frame">
-    <section class="hero" aria-labelledby="home-title">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<title>Planthopper Press</title>
+<meta name="description" content="Discover bold, unusual fiction from Planthopper Press, a boutique Seattle imprint. Browse forthcoming books and our backlist.">
+<link rel="canonical" href="https://planthopperpress.com/">
+<meta property="og:title" content="Planthopper Press">
+<meta property="og:site_name" content="Planthopper Press">
+<meta property="og:description" content="Discover bold, unusual fiction from Planthopper Press, a boutique Seattle imprint. Browse forthcoming books and our backlist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://planthopperpress.com/">
+<meta property="og:image" content="https://planthopperpress.com/assets/social/press.png">
+<meta property="og:image:alt" content="Planthopper Press">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Planthopper Press", "url": "https://planthopperpress.com/"}</script>
+<link rel="icon" href="./assets/planthopper-logo.svg">
+<link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/press.css">
+<script defer src="./assets/form-config.js"></script>
+<script defer src="./assets/forms.js"></script>
+</head><body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="frame header-inner">
+<a class="brand-link" href="./index.html"><img src="./assets/planthopper-logo.svg" width="44" height="44" alt="">Planthopper Press</a>
+<nav aria-label="Main navigation"><a href="./index.html" aria-current="page">Home</a>
+<a href="./about/index.html">About</a>
+<a href="./titles/index.html">Titles</a>
+<a href="./submissions/index.html">Submissions</a>
+<a href="./contact/index.html">Contact Us</a></nav></div></header>
+<main id="main" class="frame"><section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow">Seattle · Washington</p>
         <h1 id="home-title">Planthopper<br> <em>Press</em></h1>
@@ -81,92 +38,37 @@
       <figure class="brand-art">
         <img src="./assets/planthopper-logo.svg" width="3000" height="3000" alt="">
       </figure>
-    </section>
-
-    <section class="home-catalog" aria-labelledby="catalog-title">
-      <h2 class="section-heading" id="catalog-title">Our titles</h2>
-    <ul class="catalog">
-      <li>
-        <a class="book-link" href="./titles/supervillain/index.html">
-          <div class="cover-panel"><img src="./assets/supervillain-cover.jpg" alt="Supervillain by Nathan Wisman" width="964" height="1500"></div>
-          <div class="book-caption"><h3>Supervillain</h3><p class="author">by Nathan Wisman</p><p>Twelve-year-old Tilly Finch will do anything to save her town. Even if it makes her the villain.</p><span>View title →</span></div>
-        </a>
-      </li>
-      <li>
-        <a class="book-link" href="./titles/sweet-little-fiend/index.html">
-          <div class="title-art fiend" aria-hidden="true"><span class="title-motif"></span></div>
-          <div class="book-caption"><h3>Sweet Little Fiend</h3><p class="author">by Nathan Wisman</p><p>A dark, speculative fiction novel for adult readers.</p><strong>Coming mid-2027</strong><span>View title →</span></div>
-        </a>
-      </li>
-      <li style="grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 2rem;">
-        <a class="book-link" href="./titles/lasa-voma/index.html" style="display: grid; grid-template-columns: min(32%, 9rem) 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: center;">
-          <div class="title-art" aria-hidden="true" style="width:100%;background:#101331;color:#bdefff">
-            <svg viewBox="0 0 320 498" width="100%" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="lv-night" x2="0" y2="1">
-      <stop stop-color="#090926"/><stop offset=".33" stop-color="#392369"/><stop offset=".66" stop-color="#ff327b"/><stop offset=".75" stop-color="#ffab83"/><stop offset="1" stop-color="#100d2c"/>
-    </linearGradient>
-    <pattern id="lv-dots" width="4" height="4" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#160d39" opacity=".5"/>
-    </pattern>
-    <pattern id="lv-grid" width="12" height="19" patternUnits="userSpaceOnUse">
-      <path stroke="#54ffe8" stroke-width="3" d="M1 3h5m1 6h4" opacity=".6"/>
-      <path stroke="#ff4089" stroke-width="2" d="M1 15h4"/>
-    </pattern>
-    <g id="lv-type" font-family="Helvetica Neue,Arial,sans-serif" font-weight="900" font-style="italic" font-size="77" letter-spacing="-4">
-      <text x="21" y="80" textLength="267" lengthAdjust="spacingAndGlyphs">LASA</text>
-      <text x="17" y="144" textLength="271" lengthAdjust="spacingAndGlyphs">VOMA</text>
-    </g>
-  </defs>
-  <path fill="url(#lv-night)" d="M0 0h320v498H0z"/>
-  <circle fill="#ff956f" cx="162" cy="263" r="83"/>
-  <path fill="url(#lv-dots)" d="M0 0h320v498H0z"/>
-  <path fill="#6a2462" d="M0 350V230h90v42h12v-46h7v-19h2v19h9v69h9v-29h12v51h12v-14h12v33h9v-52h11v-33h6v-62h2v62h6v33h9v-66h60v132z"/>
-  <path fill="#241744" d="M0 370V190h59v23h24v78h11v-22h14v51h14v-10h14v37h8v15h28v-18h12v-33h12v-16h17V179h12v-26h2v26h19v46h74v145z"/>
-  <path fill="#090920" d="M0 153l42 26v73l30 8v-26l13 6v81l28 9v22l20 5v10h54v-15l21-4v-70l26-5v-60l27-11v-28l59-27v351H0z"/>
-  <path fill="url(#lv-grid)" d="M0 172l33 21v154L0 338zm53 99 12 3v64H53zm165 19h8v44h-8zm29-68 12-4v106h-12zm44-43 29-14v169h-29z"/>
-  <path fill="none" stroke="#ff287e" stroke-width="4" d="M4 164l39 22v70m31 13v48m190-127v123m10-126v78m-83 110 129 50M0 418l138-45"/>
-  <path fill="none" stroke="#4cfff1" stroke-width="2" d="M0 231l53 19v58M246 165v44l-11 5v85m85-15-35 8v30M0 393l127-22m89 6 104 18"/>
-  <path stroke="#100d2c" fill="none" stroke-width="2" d="M0 174Q135 285 320 156M0 189Q139 275 320 167M0 208Q90 290 240 226"/>
-  <path fill="#ff3a92" d="M55 210h19v73H55z"/>
-  <path stroke="#fff5c6" stroke-width="3" fill="none" d="M60 217h9v8h-9v6m0 8v9l9-4v-7 15m-9 8h9l-9 14"/>
-  <path fill="#ff6b99" d="M156 381h8l9 39h-30z" opacity=".65"/>
-  <path fill="#090920" d="M153 333q-1-13 7-13t7 13l7 6 4 23-7 2 1 10h-6l-1 13h-5l-1-18-3 15h-5l1-13h-7l4-18-5 7 2-20z"/>
-  <path fill="none" stroke="#71fff4" stroke-width="1.7" d="M153 330q0-10 7-10m-7 14-7 6-2 19m8-21 12 3"/>
-  <use href="#lv-type" fill="#ff2181" x="-3" y="3"/>
-  <use href="#lv-type" fill="#29f6ee" x="3"/>
-  <use href="#lv-type" fill="#fff1dc"/>
-  <path stroke="#110f2d" stroke-width="2" d="M5 62h96m81 62h134"/>
-  <path stroke="#53fff2" d="M29 440h262"/>
-  <text x="160" y="472" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold" letter-spacing="4" fill="#a4fff3">NATALIA DUMAS</text>
-</svg>
-          </div>
-          <div class="book-caption" style="display: block; border: 0; padding: 0; max-width: 36rem;">
-            <p class="eyebrow" style="font-size: .72rem; color: #70446c; margin-bottom: .6rem;">Science fiction</p>
-            <h3>Lasa Voma</h3>
-            <p style="font: italic 1.05rem/1.4 var(--serif); color: var(--muted); margin: .3rem 0 .75rem;">by Natalia Dumas</p>
-            <p>A mind-bending science fiction novel, epic in scope.</p>
-            <strong style="display: block; margin-top: .75rem; font-size: .86rem; color: #803928;">Coming in 2028</strong>
-            <span style="display: inline-block; margin-top: .85rem; border-bottom: 1px solid;">View title →</span>
-          </div>
-        </a>
-      </li>
-      <li style="grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 2rem;">
-        <a class="book-link" href="./titles/here-is-no-end/index.html" style="display: grid; grid-template-columns: min(32%, 9rem) 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: center;">
-          <div class="title-art" aria-hidden="true" style="width: 100%; background: linear-gradient(155deg, #18272e 34%, transparent 34.2% 63%, #18272e 63.2%), repeating-linear-gradient(90deg, #253740 0 5%, transparent 5% 17%), linear-gradient(135deg, #ffe1a9, #af7451);"></div>
-          <div class="book-caption" style="display: block; border: 0; padding: 0; max-width: 36rem;">
-            <p class="eyebrow" style="font-size: .72rem; color: #70446c; margin-bottom: .6rem;">Literary fiction</p>
-            <h3>Here Is No End</h3>
-            <p style="font: italic 1.05rem/1.4 var(--serif); color: var(--muted); margin: .3rem 0 .75rem;">by C.J. Brown</p>
-            <p>A gritty novel set inside a prison, where a moment of privacy is rare and a small kindness can carry a high price.</p>
-            <strong style="display: block; margin-top: .75rem; font-size: .86rem; color: #803928;">Out of print since 2019</strong>
-            <span style="display: inline-block; margin-top: .85rem; border-bottom: 1px solid;">View title →</span>
-          </div>
-        </a>
-      </li>
-    </ul>
-    </section>
-    <section class="signup" id="release-alert" aria-labelledby="signup-title">
+    </section><section class="home-catalog"><h2 class="section-heading">Forthcoming</h2><ul class="catalog"><li><a class="book-link" href="./titles/sweet-little-fiend/index.html">
+<div class="title-art fiend" aria-hidden="true"><span class="title-motif"></span></div>
+<div class="book-caption">
+<small class="state soon">Coming mid-2027</small>
+<h3>Sweet Little Fiend</h3>
+<p class="author">by Nathan Wisman</p>
+<p class="genre">Speculative fiction</p><p>A dark, speculative fiction novel for adult readers.</p>
+<span>View title →</span></div></a></li>
+<li><a class="book-link" href="./titles/lasa-voma/index.html">
+<div class="title-art" aria-hidden="true" style="background:#101331;color:#bdefff"><img src="./assets/lasa-voma.svg" alt=""></div>
+<div class="book-caption">
+<small class="state soon">Coming in 2028</small>
+<h3>Lasa Voma</h3>
+<p class="author">by Natalia Dumas</p>
+<p class="genre">Science fiction</p><p>A mind-bending science fiction novel, epic in scope.</p>
+<span>View title →</span></div></a></li></ul></section><section class="home-catalog"><h2 class="section-heading">Backlist</h2><ul class="catalog"><li><a class="book-link" href="./titles/supervillain/index.html">
+<div class="cover-panel"><img src="./assets/supervillain-cover.jpg" alt="Supervillain by Nathan Wisman" width="964" height="1500"></div>
+<div class="book-caption">
+<small class="state now">Available</small>
+<h3>Supervillain</h3>
+<p class="author">by Nathan Wisman</p>
+<p class="genre">Superhero fiction</p><p>Twelve-year-old Tilly Finch will do anything to save her town. Even if it makes her the villain.</p>
+<span>View title →</span></div></a></li>
+<li><a class="book-link" href="./titles/here-is-no-end/index.html">
+<div class="title-art" aria-hidden="true" style="background: linear-gradient(155deg, #18272e 34%, transparent 34.2% 63%, #18272e 63.2%), repeating-linear-gradient(90deg, #253740 0 5%, transparent 5% 17%), linear-gradient(135deg, #ffe1a9, #af7451);"></div>
+<div class="book-caption">
+<small class="state past">Out of print since 2019</small>
+<h3>Here Is No End</h3>
+<p class="author">by C.J. Brown</p>
+<p class="genre">Literary fiction</p><p>A gritty novel set inside a prison, where a moment of privacy is rare and a small kindness can carry a high price.</p>
+<span>View title →</span></div></a></li></ul></section><section class="signup" id="release-alert" aria-labelledby="signup-title">
       <div>
         <img class="signup-emblem" src="./assets/supervillain-emblem.png" alt="" width="240" height="220">
         <h2 id="signup-title"><em>Supervillain 2</em></h2>
@@ -180,15 +82,15 @@
         </div>
         <p class="form-status" role="status"></p>
         <noscript>Enable JavaScript to sign up.</noscript>
-      </form>
-    </section>
-
-  </main>
-  <footer class="site-footer">
-    <div class="frame footer-inner">
-      <a class="footer-name" href="./index.html">Planthopper Press</a>
-      <a href="./contact/index.html">Contact Us</a>
-    </div>
-  </footer>
-</body>
-</html>
+      <p class="notice"><a href="./privacy/index.html">How we use your information</a></p></form>
+    </section></main>
+<footer class="site-footer"><div class="frame footer-inner">
+<div><a class="footer-name" href="./index.html">Planthopper Press</a>
+<p>A boutique imprint for bold, unusual stories.</p><p>Seattle, Washington</p></div>
+<div><nav aria-label="Footer"><a href="./about/index.html">About</a>
+<a href="./titles/index.html">Titles</a>
+<a href="./submissions/index.html">Submissions</a>
+<a href="./contact/index.html">Contact Us</a>
+<a href="./privacy/index.html">Privacy</a></nav><p>© 2026 Planthopper Press</p></div>
+</div></footer>
+</body></html>

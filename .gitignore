@@ -1,0 +1,8 @@
+.DS_Store
+*.zip
+homepage-preview.html
+__pycache__/
+
+# Local setup notes and Apps Script projects
+/README.md
+/*.gs

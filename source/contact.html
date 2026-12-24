@@ -1,0 +1,19 @@
+<main id="main" class="frame">
+    <section class="standard-page contact-layout" aria-labelledby="page-title">
+      <div>
+        <h1 class="page-heading" id="page-title">Contact Us</h1>
+        <p class="intro">Have a question about a title or the press? Send us a message.</p>
+      </div>
+      <form class="contact-form" method="post" data-form="contact">
+        <label for="contact-name">Name</label>
+        <input type="text" name="name" id="contact-name" autocomplete="name" maxlength="120" required>
+        <label for="contact-email">Email address</label>
+        <input type="email" name="replyEmail" id="contact-email" autocomplete="email" maxlength="254" required>
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+        <label for="contact-message">Message</label>
+        <textarea name="message" id="contact-message" rows="6" maxlength="5000" required></textarea>
+        <button class="button button-primary" type="submit" disabled>Send message</button>
+        <p class="form-status" role="status"></p>
+        <noscript><p class="form-status">Enable JavaScript to submit this form.</p></noscript>
+      </form>
+    </section></main>
