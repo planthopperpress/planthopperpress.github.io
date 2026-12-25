@@ -105,3 +105,10 @@ dt { font-weight:bold; }
   .library .catalog { grid-template-columns:repeat(5,minmax(0,1fr)); gap:3rem 1.5rem; }
   .library .book-caption h2 { font-size:clamp(1.35rem,2.25vw,1.8rem); }
 }
+
+/* Keep the card's title link and purchase button separate. */
+div.book-link { position:relative; }
+.view-title { display:inline-block; margin-top:1rem; font-size:.875rem; font-weight:650; }
+.view-title::after { content:""; position:absolute; inset:0; }
+.book-caption .amazon { position:relative; margin-top:1rem; }
+.amazon p { margin-top:.55rem; max-width:36ch; font-size:.85rem; color:var(--muted); }

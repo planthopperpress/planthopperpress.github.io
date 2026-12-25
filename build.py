@@ -67,7 +67,8 @@ def render(path,title,description,body,book=None):
     footer = f'''<footer class="site-footer"><div class="frame footer-inner">
 <div><a class="footer-name" href="./index.html">{brand}</a>
 <p>A boutique imprint for bold, unusual stories.</p><p>Seattle, Washington</p></div>
-<div><nav aria-label="Footer">{links(path,True)}</nav><p>© 2026 Planthopper Press</p></div>
+<div><nav aria-label="Footer">{links(path,True)}</nav><p>© 2026 Planthopper Press</p>
+<p>As an Amazon Associate I earn from qualifying purchases.</p></div>
 </div></footer>'''
     def relative(html):
         return html.replace('="./','="'+root)
@@ -93,6 +94,19 @@ def render(path,title,description,body,book=None):
 </body></html>
 ''')
 
+def purchase(b):
+    url = b['purchase_url']
+    if not url:
+        return ''
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https':
+        raise ValueError('Use HTTPS for purchase links')
+    if parsed.hostname in ('amzn.to', 'www.amazon.com', 'amazon.com'):
+        return f'''<div class="amazon">
+<a class="button button-primary" href="{esc(url)}" rel="sponsored nofollow" aria-describedby="affiliate-{b['slug']}">Buy on Amazon</a>
+<p id="affiliate-{b['slug']}">We may earn a commission if you buy through this link.</p></div>'''
+    return f'<a class="button button-primary" href="{esc(url)}">Buy the book</a>'
+
 def shelf(items,home=False):
     cards=[]
     for b in items:
@@ -100,26 +114,30 @@ def shelf(items,home=False):
         label = 'Out of print' if home and state == 'past' else b['status']
         tag='h3' if home else 'h2'
         blurb='<p>'+esc(b['description'])+'</p>' if home else ''
-        cards.append(f'''<li><a class="book-link" href="./titles/{b['slug']}/index.html">
+        buy = purchase(b) if home else ''
+        href = f"./titles/{b['slug']}/index.html"
+        wrapper = 'div' if buy else 'a'
+        target = '' if buy else f' href="{href}"'
+        view = f'<a class="view-title" href="{href}">View title →</a>' if buy else '<span>View title →</span>'
+        cards.append(f'''<li><{wrapper} class="book-link"{target}>
 {cover(b)}
 <div class="book-caption">
 <small class="state {state}">{esc(label)}</small>
 <{tag}>{esc(b['title'])}</{tag}>
 <p class="author">by {esc(b['author'])}</p>
 <p class="genre">{esc(b['genre'])}</p>{blurb}
-<span>View title →</span></div></a></li>''')
+{view}{buy}</div></{wrapper}></li>''')
     return '<ul class="catalog">'+ '\n'.join(cards)+'</ul>'
 
 def detail(b):
     description = ''.join('<p>'+esc(p)+'</p>' for p in b['synopsis'] or [b['description']])
     details = ''.join(f'<dt>{name}</dt><dd>{esc(str(b[field]))}</dd>' for field,name in
         [('publication_date','Publication date'),('isbn','ISBN'),('pages','Pages'),('formats','Formats'),('age','Reading age')] if b[field])
-    actions=''
-    for field,label in [('purchase_url','Buy the book'),('sample_url','Read a sample')]:
-        if b[field]:
-            if urlsplit(b[field]).scheme!='https':
-                raise ValueError('Use HTTPS links for '+field)
-            actions+=f'<a class="button button-primary" href="{esc(b[field])}">{label}</a>'
+    actions=purchase(b)
+    if b['sample_url']:
+        if urlsplit(b['sample_url']).scheme!='https':
+            raise ValueError('Use HTTPS links for samples')
+        actions+=f'<a class="button button-primary" href="{esc(b["sample_url"])}">Read a sample</a>'
     if not b['purchase_url'] and b['status']=='Available':
         actions+='<button type="button" class="button" disabled>Purchase links coming soon</button>'
     actions+='<a href="./contact/index.html">Ask about this title →</a>'
