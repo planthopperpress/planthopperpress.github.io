@@ -41,6 +41,23 @@
     "reviews": []
   },
   {
+    "slug": "supervillain-2",
+    "title": "Supervillain 2",
+    "author": "Nathan Wisman",
+    "genre": "Superhero fiction",
+    "status": "Coming late 2027",
+    "description": "The sequel to Supervillain.",
+    "synopsis": [],
+    "purchase_url": "",
+    "sample_url": "",
+    "isbn": "",
+    "pages": "",
+    "formats": "",
+    "age": "",
+    "publication_date": "",
+    "reviews": []
+  },
+  {
     "slug": "lasa-voma",
     "title": "Lasa Voma",
     "author": "Natalia Dumas",

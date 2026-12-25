@@ -96,3 +96,12 @@ dt { font-weight:bold; }
  .section-heading::before { width:1.9rem; height:1.9rem; }
  .home .signup-emblem { float:none; }
 }
+@media (min-width:901px) {
+  .home-catalog .catalog > li:last-child:nth-child(odd) {
+    grid-column:1 / -1;
+    width:calc((100% - clamp(2rem,5vw,4rem)) / 2);
+    justify-self:center;
+  }
+  .library .catalog { grid-template-columns:repeat(5,minmax(0,1fr)); gap:3rem 1.5rem; }
+  .library .book-caption h2 { font-size:clamp(1.35rem,2.25vw,1.8rem); }
+}

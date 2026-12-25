@@ -124,7 +124,7 @@ def detail(b):
         actions+='<button type="button" class="button" disabled>Purchase links coming soon</button>'
     actions+='<a href="./contact/index.html">Ask about this title →</a>'
     extra=''.join('<blockquote>'+esc(r)+'</blockquote>' for r in b['reviews'])
-    if b['slug']=='supervillain':
+    if b['slug'] in ('supervillain','supervillain-2'):
         extra+='<p class="sequel"><a href="./index.html#release-alert">Get the <em>Supervillain 2</em> release alert →</a></p>'
     return f'''<main id="main" class="frame standard-page">
 <a class="back-link" href="./titles/index.html">← All titles</a>
