@@ -103,12 +103,12 @@ def purchase(b):
         raise ValueError('Use HTTPS for purchase links')
     amazon_hosts = ('amzn.to', 'link.amazon', 'www.amazon.com', 'amazon.com')
     if parsed.hostname in amazon_hosts:
-        links = [(url, 'Buy on Amazon')]
+        links = [(url, 'Buy Paperback' if b.get('kindle_url') else 'Buy on Amazon')]
         if b.get('kindle_url'):
             kindle = urlsplit(b['kindle_url'])
             if kindle.scheme != 'https' or kindle.hostname not in amazon_hosts:
                 raise ValueError('Use an HTTPS Amazon link for Kindle')
-            links.append((b['kindle_url'], 'Buy for Kindle'))
+            links.append((b['kindle_url'], 'Buy Kindle eBook'))
         buttons = '\n'.join(
             f'<a class="button button-primary" href="{esc(href)}" rel="sponsored nofollow" aria-describedby="affiliate-{b["slug"]}">{label}</a>'
             for href, label in links)
