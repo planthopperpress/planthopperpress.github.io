@@ -114,7 +114,7 @@ def purchase(b):
             for href, label in links)
         return f'''<div class="amazon">
 <div class="amazon-links">{buttons}</div>
-<p id="affiliate-{b['slug']}">We may earn a commission on qualifying Amazon purchases.</p></div>'''
+<p id="affiliate-{b['slug']}">We may earn a small commission on qualifying Amazon purchases</p></div>'''
     return f'<a class="button button-primary" href="{esc(url)}">Buy the book</a>'
 
 def shelf(items,home=False):

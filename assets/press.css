@@ -113,4 +113,4 @@ div.book-link { position:relative; }
 .book-caption .amazon { position:relative; margin-top:1rem; }
 .amazon-links { display:flex; flex-wrap:wrap; gap:.55rem; }
 .amazon-links .button { flex:1 0 auto; padding-inline:.75rem; }
-.amazon p { margin-top:.55rem; max-width:36ch; font-size:.85rem; color:var(--muted); }
+.amazon p { margin-top:.55rem; max-width:36ch; font-size:.8rem; color:var(--muted); }
