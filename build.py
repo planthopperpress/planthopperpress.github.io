@@ -140,7 +140,10 @@ def shelf(items,home=False):
     return '<ul class="catalog">'+ '\n'.join(cards)+'</ul>'
 
 def detail(b):
-    description = ''.join('<p>'+esc(p)+'</p>' for p in b['synopsis'] or [b['description']])
+    paragraphs = b['synopsis'] or [b['description']]
+    description = ''.join(
+        '<p>' + re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', esc(p)) + '</p>'
+        for p in paragraphs)
     details = ''.join(f'<dt>{name}</dt><dd>{esc(str(b[field]))}</dd>' for field,name in
         [('publication_date','Publication date'),('isbn','ISBN'),('pages','Pages'),('formats','Formats'),('age','Reading age')] if b[field])
     actions=purchase(b)
