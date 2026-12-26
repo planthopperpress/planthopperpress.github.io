@@ -101,10 +101,20 @@ def purchase(b):
     parsed = urlsplit(url)
     if parsed.scheme != 'https':
         raise ValueError('Use HTTPS for purchase links')
-    if parsed.hostname in ('amzn.to', 'www.amazon.com', 'amazon.com'):
+    amazon_hosts = ('amzn.to', 'link.amazon', 'www.amazon.com', 'amazon.com')
+    if parsed.hostname in amazon_hosts:
+        links = [(url, 'Buy on Amazon')]
+        if b.get('kindle_url'):
+            kindle = urlsplit(b['kindle_url'])
+            if kindle.scheme != 'https' or kindle.hostname not in amazon_hosts:
+                raise ValueError('Use an HTTPS Amazon link for Kindle')
+            links.append((b['kindle_url'], 'Buy for Kindle'))
+        buttons = '\n'.join(
+            f'<a class="button button-primary" href="{esc(href)}" rel="sponsored nofollow" aria-describedby="affiliate-{b["slug"]}">{label}</a>'
+            for href, label in links)
         return f'''<div class="amazon">
-<a class="button button-primary" href="{esc(url)}" rel="sponsored nofollow" aria-describedby="affiliate-{b['slug']}">Buy on Amazon</a>
-<p id="affiliate-{b['slug']}">We may earn a commission if you buy through this link.</p></div>'''
+<div class="amazon-links">{buttons}</div>
+<p id="affiliate-{b['slug']}">We may earn a commission on qualifying Amazon purchases.</p></div>'''
     return f'<a class="button button-primary" href="{esc(url)}">Buy the book</a>'
 
 def shelf(items,home=False):
