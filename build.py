@@ -123,7 +123,7 @@ def shelf(items,home=False):
         state='soon' if b['status'].startswith('Coming') else 'past' if b['status'].startswith('Out') else 'now'
         label = 'Out of print' if home and state == 'past' else b['status']
         tag='h3' if home else 'h2'
-        blurb='<p>'+esc(b['description'])+'</p>' if home else ''
+        blurb='<p>'+esc(b.get('home_blurb', b['description']))+'</p>' if home else ''
         buy = purchase(b) if home else ''
         href = f"./titles/{b['slug']}/index.html"
         wrapper = 'div' if buy else 'a'
